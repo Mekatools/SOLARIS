@@ -3,172 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SOLARIS — Atmospheric Transcription Console</title>
+  <title>SOLARIS — Deep Atmosphere Spatial Observatory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Physical Turntable Deck Stage -->
-  <main class="console-stage" id="consoleStage">
-    
-    <!-- Heavy Solid Walnut Plinth Base -->
-    <div class="deck-plinth" id="deckPlinth">
+  <!-- Full-Bleed 60 FPS Particle Fluid & Light Core Canvas -->
+  <canvas id="viewportCanvas" class="viewport-canvas"></canvas>
+
+  <!-- Edge-to-Edge Spatial Heads-Up Interface (Zero Cards, Zero Hero Boxes) -->
+  <div class="observatory-stage" id="stage">
+
+    <!-- Top Edge: Monumental Architectural Masthead -->
+    <header class="masthead-rail">
+      <div class="masthead-left">
+        <span class="system-badge">OBSERVATORY SPEC // MK-IX</span>
+        <span class="system-coords" id="telemetryCoords">LAT 78°13′N · LON 15°33′E</span>
+      </div>
+      <h1 class="monumental-title">SOLARIS</h1>
+      <div class="masthead-right">
+        <button class="sound-toggle-btn" id="soundToggle" aria-label="Toggle Atmospheric Resonance">
+          <span class="sound-wave-icon">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="sound-label" id="soundLabel">SOUND: MUTED</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Left Rail: Tactile Vertical Altitude Scrubber & Atmospheric Stratum -->
+    <aside class="altitude-rail" aria-label="Atmospheric Altitude Elevator">
+      <div class="altitude-track-label">ALTITUDE ELEVATION</div>
       
-      <!-- Top Deck Bezel Plate (Brushed Gunmetal & Machined Insets) -->
-      <section class="deck-surface">
-        
-        <!-- Left: Rotating Vinyl Sub-Chassis -->
-        <div class="platter-well" id="platterWell">
-          
-          <!-- Outer Stroboscopic Machined Rim -->
-          <div class="strobe-rim" id="strobeRim" aria-hidden="true">
-            <div class="strobe-dots"></div>
-          </div>
-          
-          <!-- 60 FPS Anisotropic Vinyl Light Reflection Canvas -->
-          <canvas id="vinylCanvas" class="vinyl-canvas" width="800" height="800"></canvas>
-          
-          <!-- Tactile Vinyl Platter Surface -->
-          <div class="vinyl-disc" id="vinylDisc">
-            
-            <!-- Concentric Sound Grooves (Visual Micro-Bands) -->
-            <div class="groove-band band-1" data-band="1" title="Band I: Tropospheric Jetstream (11,000m)"></div>
-            <div class="groove-band band-2" data-band="2" title="Band II: Stratospheric Ozone Vortex (24,000m)"></div>
-            <div class="groove-band band-3" data-band="3" title="Band III: Mesospheric Ionization (52,000m)"></div>
-            <div class="groove-band band-locked" data-band="4" title="Locked Inner Groove: Aurora Resonance"></div>
-            
-            <!-- Center Paper Record Label -->
-            <div class="record-label" id="recordLabel">
-              <div class="label-border"></div>
-              <div class="label-heading">SOLARIS</div>
-              <div class="label-subheading">EXTINCT ATMOSPHERES</div>
-              <div class="label-meta">
-                <span>ARCHIVE No. 770</span>
-                <span>33⅓ RPM</span>
-              </div>
-              <div class="label-track-title" id="activeTrackTitle">BAND I — JETSTREAM</div>
-              <div class="label-spindle-hole"></div>
-            </div>
-            
-          </div>
-          
-          <!-- Center Cast-Brass Spindle Pin -->
-          <div class="brass-spindle" aria-hidden="true"></div>
-          
-          <!-- Strobe Light Housing (Emits Red Timing Pulse) -->
-          <div class="strobe-lamp" id="strobeLamp" title="Stroboscopic Speed Calibrator">
-            <div class="strobe-prism"></div>
-          </div>
+      <!-- Interactive Scrub Rail -->
+      <div class="altitude-scrubber-track" id="altitudeTrack">
+        <div class="altitude-fill" id="altitudeFill"></div>
+        <div class="altitude-handle" id="altitudeHandle">
+          <span class="handle-flare"></span>
+          <span class="handle-readout" id="liveAltTag">34,000 M</span>
         </div>
+        <div class="stratum-tick tick-exosphere" data-alt="110000"><span>EXOSPHERE (110K M)</span></div>
+        <div class="stratum-tick tick-mesosphere" data-alt="75000"><span>MESOSPHERE (75K M)</span></div>
+        <div class="stratum-tick tick-stratosphere active" data-alt="34000"><span>STRATOSPHERE (34K M)</span></div>
+        <div class="stratum-tick tick-troposphere" data-alt="8000"><span>TROPOSPHERE (8K M)</span></div>
+      </div>
 
-        <!-- Right: Tonearm Assembly & Precision Kinematics -->
-        <div class="arm-well" id="armWell">
-          
-          <!-- Machined Gimbal Base / Pivot Bearing -->
-          <div class="gimbal-mount">
-            <div class="gimbal-bearing"></div>
-            <div class="anti-skate-dial" title="Anti-Skating Bias Calibration">
-              <span class="dial-mark">1.5g</span>
-            </div>
-            
-            <!-- Counterweight Cylinder with Graduated Dial -->
-            <div class="counterweight" id="counterWeight" title="Tracking Force Counterweight">
-              <div class="counterweight-ring"></div>
-            </div>
-          </div>
-          
-          <!-- The Physical Tonearm (Draggable Stylus) -->
-          <div class="tonearm-assembly" id="tonearmAssembly">
-            <div class="arm-shaft">
-              <div class="arm-highlight"></div>
-            </div>
-            
-            <!-- Cartridge & Headshell -->
-            <div class="headshell" id="headshell" title="Drag the needle onto the vinyl grooves">
-              <div class="cartridge-badge">SOL-1</div>
-              <div class="stylus-finger-lift"></div>
-              <div class="stylus-needle" id="stylusNeedle"></div>
-            </div>
-          </div>
+      <div class="altitude-readout-block">
+        <div class="alt-number" id="altVal">34,820</div>
+        <div class="alt-unit">METERS ABOVE CRUST</div>
+      </div>
+    </aside>
 
-          <!-- Tonearm Resting Cradle & Physical Lock Clip -->
-          <div class="arm-rest" id="armRest">
-            <div class="rest-clip"></div>
-          </div>
-
-          <!-- Physical Cueing Lever (Up / Down Needle Lifter) -->
-          <div class="cue-lever-housing">
-            <label class="control-label">CUE</label>
-            <button class="cue-lever" id="cueLever" aria-label="Toggle Tonearm Cueing Lever" data-state="up">
-              <span class="cue-handle"></span>
-            </button>
-          </div>
-
-        </div>
-
-        <!-- Archival Brass Inscription Plate -->
-        <header class="brass-plate" aria-label="Deck Specifications">
-          <div class="plate-title">SOLARIS TRANSCRIPTION CONSOLE</div>
-          <div class="plate-grid">
-            <div class="plate-stat">
-              <span class="stat-name">SYSTEM</span>
-              <span class="stat-value">MK-IV MECHANICAL</span>
-            </div>
-            <div class="plate-stat">
-              <span class="stat-name">BAROMETRIC</span>
-              <span class="stat-value" id="baroReadout">0.042 hPa</span>
-            </div>
-            <div class="plate-stat">
-              <span class="stat-name">ALTITUDE</span>
-              <span class="stat-value" id="altReadout">34,820 M</span>
-            </div>
-          </div>
-        </header>
-
-        <!-- Mechanical Controls Dock (Bottom Edge) -->
-        <footer class="controls-deck">
-          
-          <!-- Motor Power & Platter Speed Selector -->
-          <div class="speed-selector" role="group" aria-label="Platter Speed Controls">
-            <span class="control-label">MOTOR / RPM</span>
-            <div class="speed-buttons">
-              <button class="speed-btn" data-speed="0">OFF</button>
-              <button class="speed-btn active" data-speed="33">33</button>
-              <button class="speed-btn" data-speed="45">45</button>
-              <button class="speed-btn" data-speed="78">78</button>
-            </div>
-          </div>
-
-          <!-- Physical Analog Pitch Calibrator Slider -->
-          <div class="pitch-control">
-            <div class="pitch-header">
-              <span class="control-label">PITCH CALIBRATOR</span>
-              <span class="pitch-readout" id="pitchReadout">0.0%</span>
-            </div>
-            <div class="pitch-track-wrap">
-              <span class="pitch-markings">-8% · · 0 · · +8%</span>
-              <input type="range" id="pitchSlider" min="-8" max="8" step="0.1" value="0" aria-label="Pitch Adjust Slider">
-            </div>
-          </div>
-
-          <!-- Live Acoustic Needle Status / Tactile Guidance -->
-          <div class="needle-status-panel">
-            <div class="status-indicator" id="needleStatusLed"></div>
-            <div class="status-info">
-              <span class="status-tag" id="needleStatusTag">STYLUS RESTED</span>
-              <span class="status-sub" id="needleStatusSub">Drag tonearm onto vinyl grooves to listen</span>
-            </div>
-          </div>
-
-        </footer>
-
-      </section>
+    <!-- Center Field: The Magnetic Singularity & Focal Reticle -->
+    <div class="singularity-core" id="singularityCore">
+      <div class="reticle-ring ring-outer"></div>
+      <div class="reticle-ring ring-mid"></div>
+      <div class="reticle-ring ring-inner"></div>
+      <div class="crosshair cross-h"></div>
+      <div class="crosshair cross-v"></div>
+      <div class="core-anomaly-tag" id="anomalyTag">ANOMALY DETECTED: IONIC FLUX</div>
     </div>
 
-  </main>
+    <!-- Right Rail: Atmospheric Telemetry & Optical Mode Selector -->
+    <aside class="telemetry-rail">
+      <div class="telemetry-card">
+        <div class="card-caption">ATMOSPHERIC DENSITY</div>
+        <div class="card-metric" id="baroVal">0.038 <span class="metric-unit">hPa</span></div>
+        <div class="card-bar"><div class="card-bar-fill" id="baroBar"></div></div>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="card-caption">WIND SHEAR VELOCITY</div>
+        <div class="card-metric" id="windVal">284 <span class="metric-unit">KM/H</span></div>
+        <div class="card-bar"><div class="card-bar-fill" id="windBar"></div></div>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="card-caption">OPTICAL SPECTRUM</div>
+        <div class="spectrum-filters">
+          <button class="spectrum-btn active" data-mode="aurora">AURORA</button>
+          <button class="spectrum-btn" data-mode="thermal">THERMAL</button>
+          <button class="spectrum-btn" data-mode="vacuum">VACUUM</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Edge: Spatial Narrative & Interactive Field Control -->
+    <footer class="hud-footer">
+      <div class="layer-manifest" id="manifestBlock">
+        <span class="layer-code" id="layerCode">STRATUM II</span>
+        <h2 class="layer-name" id="layerName">THE STRATOSPHERIC OZONE SHIELD</h2>
+        <p class="layer-desc" id="layerDesc">
+          Molecular ozone filters cosmic UV radiation. Temperature inversions create supersonic laminar air corridors with zero terrestrial moisture.
+        </p>
+      </div>
+
+      <div class="footer-interaction-hint">
+        <span class="pulse-dot"></span>
+        <span id="hintText">CLICK & DRAG ANYWHERE TO DISPLACE GRAVITATIONAL CURRENTS</span>
+      </div>
+    </footer>
+
+  </div>
 
   <script type="module" src="main.js"></script>
 </body>
